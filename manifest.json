@@ -1,0 +1,16 @@
+{
+  "name": "大野南ミニバス",
+  "short_name": "大野南ミニバス",
+  "description": "予定・当番・出欠・お弁当・車出し",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1f4f",
+  "theme_color": "#1b1f4f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
