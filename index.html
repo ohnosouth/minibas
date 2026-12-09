@@ -39,11 +39,14 @@
   const f = document.getElementById('app');
   const sp = document.getElementById('splash');
   document.getElementById('direct').href = APP_URL;
-  f.addEventListener('load', () => sp.classList.add('hide'));
+  // 枠の読み込みだけでは中身がまだ白いので、アプリ本体が動き出した合図（下の teamStore 'get'）で読み込み画面を消す
+  const hideSplash = () => sp.classList.add('hide');
+  setTimeout(hideSplash, 15000);
   // アプリ（Googleのサーバー上の枠）が「わが家」とPIN確認済みの印をここに保存する。新バージョンを公開しても消えないように
   window.addEventListener('message', ev => {
     if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin) || !ev.data) return;
     const d = ev.data, ok = k => typeof k === 'string' && /^team\.(fam|famok\.|pack\.)/.test(k);
+    if (d.teamStore) hideSplash();
     try {
       if (d.teamStore === 'get'){ const items = {}; Object.keys(localStorage).filter(ok).forEach(k => items[k] = localStorage.getItem(k)); ev.source.postMessage({teamStore: 'data', items}, ev.origin); }
       if (d.teamStore === 'set' && ok(d.key)){ if (d.value === '' || d.value == null) localStorage.removeItem(d.key); else localStorage.setItem(d.key, String(d.value)); }
