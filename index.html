@@ -52,7 +52,9 @@
       if (d.teamStore === 'set' && ok(d.key)){ if (d.value === '' || d.value == null) localStorage.removeItem(d.key); else localStorage.setItem(d.key, String(d.value)); }
     } catch(e){}
   });
-  f.src = APP_URL;
+  // 「わが家」を # でも渡す（# の後ろはサーバーに送られない）。メッセージが届かない端末向けの予備
+  let fam0 = ''; try { fam0 = localStorage.getItem('team.fam') || ''; } catch(e){}
+  f.src = APP_URL + (fam0 ? '#f=' + encodeURIComponent(fam0) : '');
   setTimeout(() => { if (!sp.classList.contains('hide')) document.getElementById('err').style.display = 'block'; }, 8000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
