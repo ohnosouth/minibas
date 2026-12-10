@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チーム専用サイトの使い方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b1f4f;--orange:#e8702a;--pink:#e0457b;--ink:#1b1f4f;--mute:#5d6675;--line:#e6ddd0;--bg:#fbf7f1;--ok:#2f8f5b;--ng:#c0392b}
+@page{size:A4;margin:12mm 12mm 14mm}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 14.5px/1.75 "Noto Sans JP","IPAGothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.cover{background:var(--navy);color:#fff;border-radius:18px;padding:24px 26px 22px;margin:8px 0 16px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:6px solid rgba(255,255,255,.12);border-radius:50%}
+.cover small{color:#f7b27f;font-weight:700;letter-spacing:.08em}
+.cover h1{font-size:30px;margin:4px 0 8px;font-weight:900;line-height:1.35}
+.cover p{margin:0;color:#dfe3f5}
+.cover .ver{position:absolute;right:18px;bottom:14px;z-index:1;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;letter-spacing:.04em}
+.cover{padding-bottom:40px}
+.can{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
+.can div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.45}
+.can b{display:block;font-size:22px}
+section{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;break-inside:avoid;page-break-inside:avoid}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px;font-weight:900;line-height:1.35}
+h2 .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:600 17px Oswald,sans-serif}
+p{margin:0 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:16px;align-items:start}
+.shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot+.shot{margin-top:8px}
+ol.step{list-style:none;padding:0;margin:6px 0;counter-reset:s}
+ol.step li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 9px}
+ol.step li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 13px Oswald,sans-serif}
+ul{margin:0 0 6px;padding-left:1.2em}
+li{margin-bottom:3px}
+.btn{display:inline-block;border:1.5px solid var(--line);border-radius:7px;padding:0 6px;background:#fff;font-weight:700;white-space:nowrap;line-height:1.6;font-size:13.5px}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.hbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;line-height:1.5}
+.hbtns>div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.hbtns .ic{display:inline-flex;vertical-align:-6px;margin-right:6px}
+.pt{background:#fff6ea;border-left:5px solid var(--orange);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:13.5px}
+.pt.pink{background:#fff0f5;border-color:var(--pink)}
+.pt.blue{background:#eef2fb;border-color:#2f5fc4}
+.big{font-size:16px;font-weight:700}
+.tag{display:inline-block;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700;color:#fff;background:var(--pink)}
+.pinkbox{display:inline-block;width:16px;height:16px;border:3px solid var(--pink);background:#ffd6e5;border-radius:4px;vertical-align:-2px}
+.c{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid var(--orange);font:600 12px/16px Oswald,sans-serif;text-align:center;vertical-align:1px}
+.bar{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:3px}
+table.qa{width:100%;border-collapse:collapse;font-size:14px}
+table.qa td{border-top:1px dashed var(--line);padding:7px 6px;vertical-align:top}
+table.qa td:first-child{width:40%;font-weight:700}
+table.qa tr:first-child td{border-top:0}
+.url{font:600 16px/1.4 Oswald,"Noto Sans JP",sans-serif;background:var(--bg);border:2px dashed var(--orange);border-radius:10px;padding:8px 12px;display:inline-block;word-break:break-all}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two h3{margin:0 0 4px;font-size:14.5px}
+footer{text-align:center;color:var(--mute);font-size:12px;margin:6px 0 16px}
+@media(max-width:600px){.row,.two{grid-template-columns:1fr}.can{grid-template-columns:repeat(2,1fr)}.cover h1{font-size:25px}}
+</style>
+</head>
+<body>
+<style>
+.backbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1b1f4f;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.backbar a{color:#fff;text-decoration:none;font:700 15px/1.2 "Noto Sans JP",sans-serif;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px}
+.backbar a.sub{font-weight:500;font-size:13px;background:none}
+.inframe .backbar{display:none}
+@media print{.backbar{display:none}}
+</style>
+<script>if (window.self !== window.top) document.documentElement.classList.add('inframe');</script>
+<nav class="backbar"><a href="../">← 専用サイトに戻る</a><a class="sub" href="parent.pdf">PDF版</a></nav><div class="wrap">
+
+<div class="cover">
+  <span class="ver">Ver.1.3｜2026年12月9日</span>
+  <small>OHNO SOUTH MINI BASKETBALL</small>
+  <h1>大野南ミニバス<br>チーム専用サイトの使い方</h1>
+  <p>アプリのインストールは不要です。<b style="color:#fff">スマホでもパソコンのブラウザでも</b>、サイトを開いて見る・押すだけで使えます。</p>
+  <div class="can">
+    <div><b>📅</b>予定を<br>確認する</div>
+    <div><b>✋</b>欠席・遅刻を<br>連絡する</div>
+    <div><b>🍱</b>お弁当を<br>注文する</div>
+    <div><b>🚗</b>当番・車出しを<br>確認する</div>
+  </div>
+  <p style="margin-top:10px;font-size:13.5px">📢 Tシャツなどの<b style="color:#fff">申込み</b>も、このサイトからできます。</p>
+</div>
+
+<section>
+  <h2><span class="n">1</span>サイトを開く</h2>
+  <p>次のアドレスを開いてください（LINEで届いたリンクを押してもOKです）。</p>
+  <div class="url">https://ohnosouth.github.io/minibas/</div>
+  <p style="margin-top:10px">毎回すぐ開けるように、<b>スマホのホーム画面に追加</b>しておくと便利です。</p>
+  <div class="two">
+    <div class="pt blue" style="margin:0"><h3>iPhone</h3>Safariで開く → 画面下の <b>共有ボタン</b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2f7cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin:0 2px;background:#fff;border-radius:5px;padding:1px"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/></svg> → <b>「ホーム画面に追加」</b><br><small>共有ボタンが見当たらないときは、画面下の <b>「…」</b> を押すと出てきます。</small></div>
+    <div class="pt blue" style="margin:0"><h3>Android</h3>Chromeで開く → 右上の <b>︙</b> → <b>「ホーム画面に追加」</b></div>
+  </div>
+  <p class="pt">ホーム画面にチームのマークが追加されます。次からはそこを押すだけで開けます。</p>
+  <p class="pt blue"><b>パソコンでも使えます。</b>同じアドレスをChrome・Edge・Safariなどのブラウザで開いてください。画面が広いと、カレンダーと予定が左右に並んで見やすく表示されます。</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>最初に一度だけ「わが家」を選ぶ</h2>
+  <div class="row">
+    <div>
+      <ol class="step">
+        <li>画面上の <b>「わが家」</b> を押す</li>
+        <li>自分の家の名字を選ぶ</li>
+        <li>名字の横に <b>★</b> が付けば完了</li>
+      </ol>
+      <p class="pt">一度選べば、次からは自動で表示されます。<br>選ぶと、<b>わが家の当番に印が付き</b>、<b>出欠の連絡やお弁当の注文</b>ができるようになります。</p>
+    </div>
+    <div><img class="shot" src="img/01_header.png" alt=""></div>
+  </div>
+  <h3 style="margin:14px 0 6px;font-size:15px">「わが家」の右にあるボタン</h3>
+  <div class="hbtns">
+    <div><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5-3z" fill="#fff"/></svg></span><b>試合動画（YouTube）</b><br>チームの試合の動画が見られます。</div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22"><defs><linearGradient id="mig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#mig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg></span><b>Instagram</b><br>チームの写真や活動の様子が見られます。</div>
+    <div><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 7.2 3.5 3v11.2L12 21.5z" fill="#ffd400"/><path d="M12 7.2 20.5 3v11.2L12 21.5z" fill="#1fa33a"/></svg></span><b>使い方</b><br>この説明書（PDF）をいつでも開けます。</div>
+  </div>
+  <p class="pt blue" style="margin-top:8px">スマホでは、ボタンは絵（アイコン）だけになります。押すと別の画面で開きます。サイトに戻るときは、ブラウザの「戻る」や画面を閉じてください。</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>画面は3つに分かれています</h2>
+  <img class="shot" src="img/02_tabs.png" alt="" style="max-width:420px">
+  <table class="qa" style="margin-top:8px">
+    <tr><td>予定と出欠</td><td>カレンダーと、練習・試合の予定一覧。<b>欠席の連絡</b>と<b>お弁当の注文</b>はここから。</td></tr>
+    <tr><td>わが家の当番</td><td>自分の家の当番だけをまとめて確認できます。</td></tr>
+    <tr><td>役員管理モード</td><td>役員・担当者用です。<b>ふだんは使いません。</b></td></tr>
+  </table>
+  <div class="row" style="margin-top:10px">
+    <div>
+      <p><b>下にスクロールしても、この3つのボタンは画面の上に残ります。</b>どこからでも切り替えられます。</p>
+      <p class="pt">右下の <span class="btn" style="background:var(--navy);color:#fff;border-color:var(--navy);border-radius:50%;padding:0 7px">↑</span> を押すと、いちばん上に戻ります。</p>
+    </div>
+    <div><img class="shot" src="img/20_sticky.png" alt="" style="width:62%;margin:0 auto"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>カレンダーの見方</h2>
+  <div class="row">
+    <div>
+      <table class="qa">
+        <tr><td><span class="bar" style="background:#e8702a"></span> オレンジの線</td><td>試合・練習試合</td></tr>
+        <tr><td><span class="bar" style="background:#2f5fc4"></span> 青い線</td><td>練習</td></tr>
+        <tr><td><span class="bar" style="background:#9aa0aa"></span> グレーの線</td><td>男子はお休み</td></tr>
+        <tr><td><span class="pinkbox"></span> ピンクの枠</td><td><b>わが家の当番がある日</b></td></tr>
+        <tr><td><span class="c">B</span> 丸い文字</td><td>その日の車出しの組（A〜D）</td></tr>
+      </table>
+      <p class="pt">日付を押すと、その日の詳しい内容に移動します。<br>上の <b>‹ ›</b> で前の月・次の月に切り替えられます。</p>
+    </div>
+    <div><img class="shot" src="img/04_cal.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>欠席・遅刻・早退の連絡</h2>
+  <p class="big">連絡がなければ<span style="color:var(--ok)">「出席」</span>になります。<br>休む・遅れる・早く帰るときだけ連絡してください。</p>
+  <div class="row">
+    <div>
+      <ol class="step">
+        <li>「予定と出欠」でその日を探す</li>
+        <li>お子さんの名前の下にある <span class="btn">欠席</span> または <span class="btn">遅刻・早退</span> を押す</li>
+        <li><b>理由</b>をボタンで選ぶか、入力する<br><span style="color:var(--ng);font-weight:700">理由が空欄のままでは送れません</span></li>
+        <li><span class="btn o">欠席で連絡する</span> を押して完了</li>
+      </ol>
+      <p class="pt">遅刻・早退のときは「通院のため10時ごろ合流」のように、<b>何時ごろ来るか（帰るか）</b>も書いてもらえると助かります。</p>
+    </div>
+    <div>
+      <img class="shot" src="img/06_card.png" alt="">
+      <img class="shot" src="img/08_askfill.png" alt="">
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div>
+      <p><b>連絡すると、このように表示されます。</b></p>
+      <ul>
+        <li>理由を直したいとき → <span class="btn">理由を直す</span></li>
+        <li>やっぱり参加できるとき → <span class="btn g">出席</span> を押す</li>
+      </ul>
+      <p class="pt pink">理由は<b>簡単でOK</b>です（例：体調不良、家の用事）。</p>
+    </div>
+    <div><img class="shot" src="img/09_done.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>お弁当の注文</h2>
+  <div class="row">
+    <div>
+      <ol class="step">
+        <li>予定の一覧で <span class="btn o">メニューを見て注文する ›</span> を押す<br><small>（「わが家の当番」の「お弁当 注文受付中」からも開けます）</small></li>
+        <li>欲しいお弁当の <span class="btn">＋</span> で個数を入れる（減らすときは <span class="btn">−</span>）</li>
+        <li><span class="btn o">注文する</span> を押して完了</li>
+      </ol>
+      <p class="pt"><b>注文しない場合は、何もしなくてOKです。</b>ボタンを押さなければ「注文なし」になります。</p>
+      <p class="pt blue">赤い <b>〆切</b> までにお願いします。<br>個数を変えたいときは、直してから <span class="btn o">注文を更新</span> を押すだけです。取り消すときは全部 0 にして <span class="btn o">注文を更新</span>。</p>
+    </div>
+    <div><img class="shot" src="img/10_bento.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>お知らせ・申込み（Tシャツなど）</h2>
+  <div class="row">
+    <div>
+      <p>カレンダーの下の <b>「📢 お知らせ・申込み」</b> に、役員からのお知らせが出ます。Tシャツなどの購入希望もここで申込みます。</p>
+      <ol class="step">
+        <li>お知らせの<b>タイトルを押す</b>と、内容・値段・写真が開きます（写真は押すと大きく見られます）</li>
+        <li>商品・<b>サイズ</b>・<b>枚数</b>を選んで <span class="btn">＋ 追加</span>（ほしい物の数だけくり返す）</li>
+        <li>「わが家の合計」を確かめて <span class="btn o">申込む</span></li>
+      </ol>
+      <p class="pt"><b>申込まない場合は、何もしなくてOKです。</b></p>
+      <p class="pt blue">赤い <b>〆切</b> までなら直せます。直してから <span class="btn o">申込みを更新</span>。全部やめるときは <span class="btn">申込みを取り消す</span>。<br>受付中のお知らせは「わが家の当番」の 📢 からも開けます。</p>
+    </div>
+    <div>
+      <img class="shot" src="img/18_ntc.png" alt="">
+      <img class="shot" src="img/19_ntcorder.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>試合の日の「当日のご案内」</h2>
+  <div class="row">
+    <div>
+      <p>いちばん上に<b>次の試合</b>が表示されます。<span class="btn o">当日のご案内を見る</span> を押すと、次の内容が確認できます。</p>
+      <ul>
+        <li><b>集合時間・集合場所</b>（オレンジの大きな文字）</li>
+        <li>会場・駐車場の地図（Googleマップで開けます）</li>
+        <li>服装・持ち物・試合順</li>
+        <li>その日の当番・車出し</li>
+      </ul>
+      <p class="pt">持ち物の □ は自分用のチェックリストです。押すと ✓ が付きます（ご自分のスマホにだけ保存されます）。</p>
+      <img class="shot" src="img/13_pack.png" alt="" style="margin-top:10px;width:70%">
+    </div>
+    <div>
+      <img class="shot" src="img/03_next.png" alt="">
+      <img class="shot" src="img/12_detail.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">9</span>車出し（誰がどの車に乗るか）</h2>
+  <div class="row">
+    <div>
+      <p>「当日のご案内」の中にあります。</p>
+      <p>色の違う3つのまとまりに分かれています。</p>
+      <ul>
+        <li><b><span class="bar" style="background:#4f9fb3;width:12px;height:12px;vertical-align:-1px"></span> 現地集合・休み</b>（いちばん上）：保護者が会場まで直接送る子／その日欠席する子</li>
+        <li><b><span class="bar" style="background:#e8902a;width:12px;height:12px;vertical-align:-1px"></span> 車出し</b>：<b>〇〇号</b>＝その家の車と、乗る子の名前</li>
+        <li><b><span class="bar" style="background:#8e6fd1;width:12px;height:12px;vertical-align:-1px"></span> 行き先</b>（下）：学年によって行き先が分かれる日だけ出ます（例：4年生 駅伝）</li>
+      </ul>
+      <p class="pt"><b>帰り</b>は行きと同じ車で、誰が乗るかは<b>当日決めます</b>。</p>
+      <p class="pt blue">車の割り振りは役員が行います。変更したいときは役員までLINEでご連絡ください。</p>
+    </div>
+    <div><img class="shot" src="img/14_ride_s.png" alt=""><img class="shot" src="img/14b_grp.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">10</span>「わが家の当番」</h2>
+  <div class="row">
+    <div>
+      <p>上の <b>「わが家の当番」</b> を押すと、自分の家に関することがまとめて表示されます。</p>
+      <ul>
+        <li><b>ピンクの枠「次の当番」</b>：次の当番の日と、あと何日か。前日は <span class="tag">明日</span>、当日は <span class="tag">今日</span> と表示されます。</li>
+        <li><b>🍱 お弁当 注文受付中</b>：注文を受け付けているお弁当のお知らせ。<b>押すと注文する場所に移動します。</b>注文しない場合はそのままでOKです。</li>
+        <li><b>📢 〆切 申込み受付中</b>：受付中のお知らせ。押すとそのお知らせが開きます。</li>
+      </ul>
+      <p class="pt">下の当番一覧も、<b>押すとその日のページ</b>が開きます。戻るときは <span class="btn">‹ 一覧に戻る</span>。</p>
+      <p class="pt blue">車出しの日はお湯を1L持参してください。<br>お茶＋荷物の日は、前回の当番の家から荷物を受け取ってください。</p>
+    </div>
+    <div>
+      <img class="shot" src="img/15_mine.png" alt="">
+      <img class="shot" src="img/16_minelist.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">?</span>困ったときは</h2>
+  <table class="qa">
+    <tr><td>間違えて「欠席」を押した</td><td><span class="btn g">出席</span> を押せば元に戻ります。何度押し直しても大丈夫です。</td></tr>
+    <tr><td>お弁当の個数を間違えた・やめたい</td><td>〆切までなら、個数を直して <span class="btn o">注文を更新</span> を押してください（やめるときは全部 0 に）。</td></tr>
+    <tr><td>Tシャツなどの申込みを間違えた・やめたい</td><td>〆切までなら、お知らせを開いて直し <span class="btn o">申込みを更新</span>（やめるときは <span class="btn">申込みを取り消す</span>）。</td></tr>
+    <tr><td>自分の家やお子さんの名前がない・間違っている</td><td>役員までLINEでお知らせください。</td></tr>
+    <tr><td>別の家が選ばれている</td><td>上の「わが家」で選び直してください。</td></tr>
+    <tr><td>新しい内容が表示されない</td><td>サイトを一度閉じて、開き直してください。</td></tr>
+    <tr><td>「役員管理モード」を押してしまった</td><td>上の <span class="btn">予定と出欠</span> を押せば戻ります。何も変わりません。</td></tr>
+  </table>
+  <p class="pt pink" style="margin-top:12px">写真や動画はこれまでどおり<b>LINE</b>で共有してください。このサイトには載せません。</p>
+</section>
+
+<section>
+  <h2><span class="n">★</span>役員・担当者の方へ</h2>
+  <div class="row">
+    <div>
+      <p>「役員管理モード」→ <span class="btn o">〇〇家として管理を始める</span> を押すと、次のことができます。</p>
+      <ul>
+        <li><b>出欠一覧</b>：全員の ○×△。<b>× や △ を押すと理由</b>が表示されます。</li>
+        <li>出欠一覧の<b>日付を押す</b>と、その日の欠席・遅刻をまとめて確認・コピー（コーチへの連絡用）</li>
+        <li>お知らせ・申込みの作成と集計</li>
+        <li>当日ページの作成（集合・地図・試合表・駐車場）</li>
+        <li>お弁当のメニュー・〆切の設定</li>
+        <li>車出しの割り振り、当番の変更</li>
+        <li>コーチ弁当の領収書の記録</li>
+      </ul>
+      <p class="pt">どの家庭でも開けますが、<b>原則として役員・担当者の方</b>がお使いください。<br>終わったら <span class="btn">管理を終える</span> を押してください。<br><b>管理モードは同時に1人だけ</b>使えます。</p>
+    </div>
+    <div><img class="shot" src="img/17_admin.png" alt=""></div>
+  </div>
+</section>
+
+<footer>大野南ミニバス チーム専用サイトの使い方　Ver.1.3（2026年12月9日）　※画面の名前はすべてサンプルです</footer>
+</div></body>
+</html>

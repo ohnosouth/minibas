@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>役員管理モードの使い方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b1f4f;--orange:#e8702a;--pink:#e0457b;--ink:#1b1f4f;--mute:#5d6675;--line:#e6ddd0;--bg:#fbf7f1;--ok:#2f8f5b;--ng:#c0392b}
+@page{size:A4;margin:12mm 12mm 14mm}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 14.5px/1.75 "Noto Sans JP","IPAGothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.cover{background:var(--navy);color:#fff;border-radius:18px;padding:24px 26px 22px;margin:8px 0 16px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:6px solid rgba(255,255,255,.12);border-radius:50%}
+.cover small{color:#f7b27f;font-weight:700;letter-spacing:.08em}
+.cover h1{font-size:30px;margin:4px 0 8px;font-weight:900;line-height:1.35}
+.cover p{margin:0;color:#dfe3f5}
+.cover .ver{position:absolute;right:18px;bottom:14px;z-index:1;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;letter-spacing:.04em}
+.cover{padding-bottom:40px}
+.can{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0}
+.can div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 6px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.45}
+.can b{display:block;font-size:22px}
+section{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;break-inside:avoid;page-break-inside:avoid}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px;font-weight:900;line-height:1.35}
+h2 .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:600 17px Oswald,sans-serif}
+p{margin:0 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44%;gap:16px;align-items:start}
+.shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shot+.shot{margin-top:8px}
+ol.step{list-style:none;padding:0;margin:6px 0;counter-reset:s}
+ol.step li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 9px}
+ol.step li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 13px Oswald,sans-serif}
+ul{margin:0 0 6px;padding-left:1.2em}
+li{margin-bottom:3px}
+.btn{display:inline-block;border:1.5px solid var(--line);border-radius:7px;padding:0 6px;background:#fff;font-weight:700;white-space:nowrap;line-height:1.6;font-size:13.5px}
+.btn.o{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.pt{background:#fff6ea;border-left:5px solid var(--orange);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:13.5px}
+.pt.pink{background:#fff0f5;border-color:var(--pink)}
+.pt.blue{background:#eef2fb;border-color:#2f5fc4}
+.big{font-size:16px;font-weight:700}
+.tag{display:inline-block;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700;color:#fff;background:var(--pink)}
+.pinkbox{display:inline-block;width:16px;height:16px;border:3px solid var(--pink);background:#ffd6e5;border-radius:4px;vertical-align:-2px}
+.c{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid var(--orange);font:600 12px/16px Oswald,sans-serif;text-align:center;vertical-align:1px}
+.bar{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:3px}
+table.qa{width:100%;border-collapse:collapse;font-size:14px}
+table.qa td{border-top:1px dashed var(--line);padding:7px 6px;vertical-align:top}
+table.qa td:first-child{width:40%;font-weight:700}
+table.qa tr:first-child td{border-top:0}
+.url{font:600 16px/1.4 Oswald,"Noto Sans JP",sans-serif;background:var(--bg);border:2px dashed var(--orange);border-radius:10px;padding:8px 12px;display:inline-block;word-break:break-all}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two h3{margin:0 0 4px;font-size:14.5px}
+footer{text-align:center;color:var(--mute);font-size:12px;margin:6px 0 16px}
+@media(max-width:600px){.row,.two{grid-template-columns:1fr}.can{grid-template-columns:repeat(2,1fr)}.cover h1{font-size:25px}}
+</style>
+
+</head>
+<body>
+<style>
+.backbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1b1f4f;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.backbar a{color:#fff;text-decoration:none;font:700 15px/1.2 "Noto Sans JP",sans-serif;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px}
+.backbar a.sub{font-weight:500;font-size:13px;background:none}
+.inframe .backbar{display:none}
+@media print{.backbar{display:none}}
+</style>
+<script>if (window.self !== window.top) document.documentElement.classList.add('inframe');</script>
+<nav class="backbar"><a href="../">← 専用サイトに戻る</a><a class="sub" href="admin.pdf">PDF版</a></nav><div class="wrap">
+<div class="cover">
+  <span class="ver">Ver.1.3｜2026年12月9日</span>
+  <small>OHNO SOUTH MINI BASKETBALL</small>
+  <h1>大野南ミニバス<br>役員管理モードの使い方</h1>
+  <p>役員・担当者の方向けです。保護者向けの「チーム専用サイトの使い方」を読んでいる前提で説明します。<b style="color:#fff">スマホでもパソコンでも</b>同じように操作できます（当日ページの編集や出欠一覧は、画面の広いパソコンが便利です）。</p>
+  <div class="can">
+    <div><b>✅</b>出欠を<br>確認する</div>
+    <div><b>📄</b>当日ページを<br>作る</div>
+    <div><b>🚗</b>車出しを<br>割り振る</div>
+    <div><b>🍱</b>お弁当を<br>設定する</div>
+  </div>
+  <p style="margin-top:10px;font-size:13.5px">📢 お知らせ・申込み（Tシャツなど）の作成と集計もできます。</p>
+</div>
+
+<section>
+  <h2><span class="n">0</span>はじめに</h2>
+  <div class="row">
+    <div>
+      <ol class="step">
+        <li>上の「わが家」で自分の家を選ぶ</li>
+        <li><b>「役員管理モード」</b>を押す</li>
+        <li><span class="btn o">〇〇家として管理を始める</span> を押す<br><small>管理PINを持っている人は「管理PINをお持ちの方」を開いて、PINを入れて <span class="btn">PINで始める</span>（自分の名前で記録されます）</small></li>
+      </ol>
+      <p>上に「編集者：〇〇」と出ていれば管理モードです。作業が終わったら <span class="btn">管理を終える</span> を押してください。</p>
+      <p class="pt blue" style="margin-top:8px">この説明書は、管理モードの <span class="btn"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px"><path d="M12 7.2 3.5 3v11.2L12 21.5z" fill="#ffd400"/><path d="M12 7.2 20.5 3v11.2L12 21.5z" fill="#1fa33a"/></svg>使い方</span> からいつでも開けます。</p>
+      <p class="pt">どの家庭でも開けますが、原則として役員・担当者の方が使います。</p>
+
+    </div>
+    <div>
+      <img class="shot" src="admimg/a01_start.png" alt="">
+      <img class="shot" src="admimg/a02_who.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">0</span>管理モードは同時に1人だけ</h2>
+  <div class="row">
+    <div>
+      <p class="pt pink" style="margin-top:0"><b>管理モードは同時に1人だけ使えます。</b>ほかの人が使っているときは「〇〇さんが管理モードを使っています」と出て、入れません。終わるのを待つか、LINEで声をかけてください。<br>
+      ・使い終わったら必ず <span class="btn">管理を終える</span>（すぐ次の人が入れます）<br>
+      ・押し忘れても、画面を閉じる・スマホを閉じると<b>約3分</b>で自動的に空きます<br>
+      ・<b>20分</b>何も操作しないと、自動で管理モードが終わります<br>
+      ・オーナー（サイト管理者）は <span class="btn">引き継ぐ（オーナー）</span> で交代できます</p>
+      <p class="pt blue">保護者の出欠連絡・お弁当の注文・申込みは、管理モードを誰かが使っていても、いつでもできます。</p>
+    </div>
+    <div><img class="shot" src="admimg/a01b_lock.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">1</span>出欠一覧と、コーチへの連絡</h2>
+  <div class="row">
+    <div>
+      <p>管理モードのいちばん上に、表示中の月の出欠一覧が出ます。</p>
+      <table class="qa">
+        <tr><td><span style="color:var(--ok)">○</span> 参加</td><td>連絡がなければ ○ です</td></tr>
+        <tr><td><span style="color:var(--ng)">×</span> 欠席／<span style="color:#b7791f">△</span> 遅刻・早退</td><td><b>押すと理由が表示されます</b>（点線の下線があるもの）</td></tr>
+        <tr><td>休</td><td>男子休み・学年お休みの日</td></tr>
+      </table>
+      <p style="margin-top:8px"><b>表の上の日付（点線の下線）を押す</b>と、その日の参加人数・欠席・遅刻早退の人（理由付き）がまとめて表示されます。<span class="btn o">欠席・遅刻をコピー</span> を押すと、コーチに送る文がコピーされるので、そのままLINEに貼り付けてください。<span class="btn">この日のページを開く</span> で、その日の当日ページへ移動します。</p>
+      <p class="pt blue">コピーされる文の例：<br>欠席：#33 そうた（体調不良）<br>遅刻・早退：#12 ひろと（通院・10時ごろ合流）</p>
+      <p class="pt pink">理由は管理モードの出欠一覧に表示されます（保護者の画面の「欠席・遅刻の人」には名前だけが出ます）。</p>
+    </div>
+    <div><img class="shot" src="admimg/a03_att.png" alt=""><img class="shot" src="admimg/a03b_pv.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>お知らせ・申込み（Tシャツなど）</h2>
+  <div class="row">
+    <div>
+      <p>Tシャツなどの購入希望や、全員へのお知らせを載せる場所です。「予定と出欠」のカレンダーの下に表示され、保護者はお弁当と同じように申込めます。</p>
+      <ol class="step">
+        <li>管理モードの「お知らせ・申込み」で <span class="btn o">＋ 新しいお知らせ</span></li>
+        <li><b>タイトル・本文・〆切・状態</b>（受付中／締切／非表示）を入れる</li>
+        <li><b>商品と値段</b>：1行に「名前 値段」（例：Tシャツ ホワイト 3300）。<b>お知らせだけなら空欄</b></li>
+        <li><b>選択肢</b>：サイズなど、カンマ区切り（例：XXS,XS,S,M,L,XL,2XL,3XL）。なければ空欄</li>
+        <li><b>支払い・注意事項</b>：集金方法など</li>
+        <li><span class="btn o">保存</span>。チラシなどの<b>画像</b>は保存したあとに追加できます（4枚まで）</li>
+      </ol>
+      <p class="pt pink"><b>振込先の口座番号・電話番号・メールアドレス・QRコードが写っている画像は、そのまま載せないでください。</b>その部分を切り取るか隠してから追加してください。</p>
+    </div>
+    <div>
+      <img class="shot" src="admimg/a13_ntcform.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>お知らせ：申込みの集計</h2>
+  <div class="row">
+    <div>
+      <p>保護者が申込むと、お知らせの下の <span class="btn">集計・集金</span> で確認できます。</p>
+      <ul>
+        <li><span class="btn">集計・集金</span>：商品・サイズごとの合計と、家庭ごとの申込み内容。お金を受け取ったら <b>集金</b> にチェック</li>
+        <li><span class="btn">注文数をコピー</span>：業者に伝える枚数の文</li>
+        <li><span class="btn">LINE用の案内文</span>：お知らせをLINEで流すための文</li>
+      </ul>
+      <p class="pt">〆切を過ぎると自動で受付終了になります。受付が終わったお知らせは、〆切から2週間たつと保護者の画面から消えます（管理モードの集計はいつでも見られます）。見せたくないときは状態を「非表示」に。</p>
+    </div>
+    <div>
+      <img class="shot" src="admimg/a14_ntcsum.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>予定ごとのボタン</h2>
+  <div class="row">
+    <div>
+      <p>出欠一覧の下に、予定が1日ずつ並びます。それぞれのボタンから編集画面へ移動します。</p>
+      <table class="qa">
+        <tr><td>当日ページ</td><td>集合・持ち物・駐車場・試合表など（→ 4）</td></tr>
+        <tr><td>車出し</td><td>どの子がどの車に乗るか（→ 5）</td></tr>
+        <tr><td>当番の変更</td><td>見守り・お茶＋荷物・車出し担当の交代（→ 6）</td></tr>
+        <tr><td>お弁当</td><td>注文の受付・メニュー・集計（→ 7）</td></tr>
+      </table>
+      <p class="pt"><b>オレンジ色のボタン＝もう作ってあるもの</b>（「〜を編集」）。白いボタン＝まだ作っていないもの（「＋〜」）。</p>
+    </div>
+    <div><img class="shot" src="admimg/a04_evrow.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>当日ページを作る</h2>
+  <div class="row">
+    <div>
+      <p><b>① 前の案内からコピー（おすすめ）</b><br>同じ会場の過去の日を選んで <span class="btn">コピーする</span>。駐車場の説明や地図もそのまま使えます。日付・会場は今回の予定のままです。</p>
+      <p style="margin-top:8px"><b>② 内容を入れる</b></p>
+      <ul>
+        <li><b>集合時間・集合場所</b>：保護者の画面にオレンジの大きな文字で出ます</li>
+        <li><b>移動メモ</b>：「下道で行きます」など。車出しの欄に表示</li>
+        <li><b>車出しの対象学年</b>：例「5,6」。空欄なら全員</li>
+        <li><b>服装</b>：下のボタンで定番の文を入れられます</li>
+        <li><b>持ち物</b>：1行に1つ。<span class="btn">いつもの持ち物を入れる</span> で定番が入ります</li>
+        <li><b>重要</b>：会場設営・片付けのお願いなど。赤枠で目立ちます</li>
+        <li><b>駐車場について／その他</b></li>
+        <li><b>GoogleマップのURL</b>：会場は空欄でも会場名で検索されます</li>
+      </ul>
+      <p>入れたら <span class="btn o">文章を保存</span>。</p>
+    </div>
+    <div>
+      <img class="shot" src="admimg/a05_copy.png" alt="">
+      <img class="shot" src="admimg/a06_form.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>当日ページ：画像と目印</h2>
+  <div class="row">
+    <div>
+      <p><b>③ 画像を追加</b><br>種類（試合表・駐車場・お弁当・コーチ弁当・その他）を選んで写真を選び、<span class="btn o">追加する</span>。</p>
+      <ul>
+        <li><b>試合表</b>：試合順の写真</li>
+        <li><b>駐車場</b>：Googleマップの航空写真のスクリーンショットなど</li>
+        <li><b>お弁当</b>：お店のチラシ。保護者の注文欄に表示されます</li>
+      </ul>
+      <p style="margin-top:8px"><b>④ 画像に目印をつける</b>（駐車場の説明に便利）</p>
+      <ul>
+        <li><span class="btn">＋ 番号の目印</span>：画像を押した所に ①②③。下の欄に説明を書く</li>
+        <li><span class="btn">＋ 色の枠</span>：画像の上を指でなぞって四角を描く</li>
+        <li><span class="btn">＋ 矢印</span>：指でなぞった方向に矢印</li>
+      </ul>
+      <p class="pt">1つ置くと自動で終わります。続けて置くときは、もう一度ボタンを押してください。<br>
+      ・<b>動かす</b>：指でドラッグ<br>
+      ・<b>枠の大きさ</b>：右下の白い丸をドラッグ<br>
+      ・<b>枠の回転</b>：枠を長押し → 指を回す<br>
+      ・<b>矢印の向き・長さ</b>：先か根元をつかんで動かす<br>
+      ・<b>間違えたら</b>：<span class="btn">↩ 最後の目印を取り消す</span></p>
+      <p style="margin-top:8px">最後に <span class="btn o">この画像の目印と説明を保存</span>。全部終わったら <span class="btn">編集を終える</span>。</p>
+      <p class="pt blue">当日ページの一番下の <span class="btn">LINEノート用の文を作る</span> で、集合・持ち物などをまとめた文ができます。</p>
+    </div>
+    <div>
+      <img class="shot" src="admimg/a07_upload.png" alt="">
+      <img class="shot" src="admimg/a08_img.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>車出しの割り振り</h2>
+  <div class="row">
+    <div>
+      <p>担当表の車出し（その日の組）の車が並びます。上に「座席は足りています」かどうかが出ます。</p>
+      <p>車出しは色の違う3つのまとまりで表示されます：<b style="color:#3d8aa0">現地集合・休み</b>（いちばん上）、<b style="color:#c9701e">その日の組の車</b>、<b style="color:#7a5ac4">行き先ごとの車</b>（行き先を追加した日だけ）。</p>
+      <ol class="step">
+        <li><b>行き先が分かれる日だけ</b>：<span class="btn">＋ 行き先を追加</span> で組を作る（例：4年生 駅伝）。学年を入れると、その学年の子はその組の車にだけ割り振られます</li>
+        <li><span class="btn">自動で割り振る</span> を押す</li>
+        <li>直したい所は、<b>名前をタップ → 入れたい車の空いている枠をタップ</b></li>
+        <li>自分で会場へ行く子は「現地集合」へ</li>
+        <li><span class="btn o">車出しを保存</span></li>
+      </ol>
+      <p class="pt"><b>帰り</b>は最初は空のままです（保護者の画面には「当日決めます（車は行きと同じ）」と出ます）。決まったら <span class="btn">帰り</span> に切り替えて同じように入れます。<span class="btn">行きと同じ子を入れる</span> で行きをそのまま写せます。</p>
+      <p class="pt blue">保存して管理モードを終えると、当日ページの車出し欄に <span class="btn">LINE用の文を作る</span> が出ます。これで、乗り分けをLINEに貼れる文にできます。</p>
+    </div>
+    <div><img class="shot" src="admimg/a09_ride.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>当番の変更</h2>
+  <div class="row">
+    <div>
+      <p><b>交換する場合</b>（よくあるパターン）</p>
+      <ol class="step">
+        <li>「この日の当番」で交代する人を選ぶ</li>
+        <li>「交換する相手の日」で、相手の家の当番の日を選ぶ</li>
+        <li><span class="btn o">この2つを入れ替える</span> → 2日分が一度に変わります</li>
+      </ol>
+      <p><b>1日だけ変更する場合</b><br>「1日だけ変更する（交換しない場合）」を開いて、見守り・お茶＋荷物・車出し担当を選び直し、<span class="btn o">変更を保存</span>。</p>
+      <ul>
+        <li>変えた所には「変更」の印と「〇〇さんと交代」が表示されます</li>
+        <li>担当表を読み込み直しても、変更は消えません</li>
+        <li>元に戻すときは <span class="btn">担当表どおりに戻す</span></li>
+        <li><span class="btn">変更のお知らせ（LINE用）</span> で、グループに送る文ができます</li>
+      </ul>
+    </div>
+    <div><img class="shot" src="admimg/a10_duty.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>お弁当の設定と集計</h2>
+  <div class="row">
+    <div>
+      <ol class="step">
+        <li>「この日はお弁当の注文を受け付ける」にチェック</li>
+        <li><b>〆切</b>（例：12/8（火）21:00）と<b>対象学年</b>（空欄＝全員）</li>
+        <li><b>メニュー</b>：1行に「名前 値段」。前に使ったメニューは下の選択欄から <span class="btn">このメニューを使う</span> で呼び出せます</li>
+        <li><b>支払い・注意事項</b>：集金方法など。保護者の画面に表示されます</li>
+        <li><span class="btn o">お弁当の設定を保存</span></li>
+      </ol>
+      <p class="pt">お店のチラシは「当日ページを編集」→ 画像の種類「お弁当」で追加すると、注文欄に表示されます。</p>
+      <p class="pt pink"><b>何もしていない家庭は「注文なし」扱い</b>です。注文した家庭だけが集計に出ます。</p>
+      <p style="margin-top:8px"><b>集計で使うボタン</b></p>
+      <ul>
+        <li>家庭ごとの表の <b>集金</b> 欄：お金を受け取ったらチェック</li>
+        <li><span class="btn">お店への注文内容をコピー</span>：お店に伝える個数の文</li>
+        <li><span class="btn">LINE用の案内文</span>：メニュー・〆切・注文方法の案内文</li>
+      </ul>
+      <p class="pt blue">その日のお弁当担当の家庭には、管理モードに入らなくてもこの欄が表示されます。</p>
+    </div>
+    <div><img class="shot" src="admimg/a11_bento.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>コーチ弁当の記録</h2>
+  <div class="row">
+    <div>
+      <p>コーチに買ったお弁当の<b>領収書を写真で残す</b>場所です。連日の試合で同じ味が続かないよう、前回の記録を確認できます。</p>
+      <ol class="step">
+        <li>お弁当の設定の下にある「コーチ弁当の記録」で写真を選ぶ</li>
+        <li>メモは空欄でOK（領収書に品名がないときだけ書く）</li>
+        <li><span class="btn o">領収書を記録する</span></li>
+      </ol>
+      <p>過去の記録は「これまでの記録」を開くと見られます。</p>
+    </div>
+    <div><img class="shot" src="admimg/a12_coach.png" alt=""></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">9</span>担当表が更新されたとき</h2>
+  <p>予定・当番は、担当者の担当表（Excel）から自動で読み込んでいます。</p>
+  <ul>
+    <li>担当表のファイルを新しくする作業は、<b>サイト管理者（シンカイ）</b>が行います</li>
+    <li>差し替えたあと、管理モードの <span class="btn">担当表を今すぐ読み込む</span> を押すとすぐ反映されます（押さなくても最長6時間で自動反映）</li>
+    <li>過去の月の予定は消えずに残ります</li>
+    <li>「当番の変更」で変えた内容は、読み込み直しても消えません</li>
+  </ul>
+  <p class="pt pink">部員の名前・背番号・家庭の変更、新しい部員の追加はサイト管理者（シンカイ）に連絡してください（管理モードからは変更できません）。</p>
+</section>
+
+<footer>大野南ミニバス 役員管理モードの使い方　Ver.1.3（2026年12月9日）　※画面の名前はすべてサンプルです</footer>
+</div></body>
+</html>
