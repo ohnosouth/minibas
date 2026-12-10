@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:6px 0 16px}
 <script>if (window.self !== window.top) document.documentElement.classList.add('inframe');</script>
 <nav class="backbar"><a href="../">← 専用サイトに戻る</a><a class="sub" href="admin.pdf">PDF版</a></nav><div class="wrap">
 <div class="cover">
-  <span class="ver">Ver.1.3｜2026年12月9日</span>
+  <span class="ver">Ver.1.4｜2026年12月10日</span>
   <small>OHNO SOUTH MINI BASKETBALL</small>
   <h1>大野南ミニバス<br>役員管理モードの使い方</h1>
   <p>役員・担当者の方向けです。保護者向けの「チーム専用サイトの使い方」を読んでいる前提で説明します。<b style="color:#fff">スマホでもパソコンでも</b>同じように操作できます（当日ページの編集や出欠一覧は、画面の広いパソコンが便利です）。</p>
@@ -261,10 +261,40 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:6px 0 16px}
         <li>自分で会場へ行く子は「現地集合」へ</li>
         <li><span class="btn o">車出しを保存</span></li>
       </ol>
-      <p class="pt"><b>帰り</b>は最初は空のままです（保護者の画面には「当日決めます（車は行きと同じ）」と出ます）。決まったら <span class="btn">帰り</span> に切り替えて同じように入れます。<span class="btn">行きと同じ子を入れる</span> で行きをそのまま写せます。</p>
-      <p class="pt blue">保存して管理モードを終えると、当日ページの車出し欄に <span class="btn">LINE用の文を作る</span> が出ます。これで、乗り分けをLINEに貼れる文にできます。</p>
+      <p class="pt">編集を開くと、まだ保存していない日は<b>最初から入っています</b>：欠席・学年お休みの子は「休み」、車出しの家庭の子は自分の家の車。</p>
+      <p class="pt pink">保存したあとで欠席の連絡が来ると「<b>欠席なのに車出しに入っています</b>」と出ます。<span class="btn o">休みに移す</span> を押して保存し直してください。</p>
     </div>
     <div><img class="shot" src="admimg/a09_ride.png" alt=""></div>
+  </div>
+  <h3 style="margin:16px 0 6px;font-size:16px">帰りの車出し</h3>
+  <div class="row">
+    <div>
+      <p>保護者は、お迎えに行く日に「<b>帰りはお迎えに行く</b>」ボタンを押します。LINEで「お迎えの方は？」と聞かなくても分かります。</p>
+      <ol class="step">
+        <li><span class="btn">車出しを編集</span> → <span class="btn">帰り</span> に切り替える</li>
+        <li>最初から入っています：<b>お迎えの子</b>は「お迎え（現地解散）」、<b>車出しの家庭の子</b>は自分の家の車、<b>欠席の子</b>は「休み」</li>
+        <li>上に残った子（送りが必要な子）を、名前をタップ → 車の空いている枠をタップで入れる（<span class="btn">帰りを自動で割り振る</span> でもOK）</li>
+        <li><span class="btn o">車出しを保存</span></li>
+      </ol>
+      <ul>
+        <li><b>▶ 帰り・お迎えなし ○名　▶ 帰り・お迎えあり ○名</b>：人数だけ出ます。押すと名前が見られます。</li>
+        <li><b>役員の家の子</b>など、ボタンを押していないけれど自分で連れて帰る子は、名前をタップ → 「お迎え（現地解散）」の<b>いちばん上の空いた枠</b>をタップで入れられます（「休み」も同じ）。</li>
+      </ul>
+      <p class="pt pink">帰りを保存したあとで保護者がお迎えを押すと「<b>お迎えの連絡があるのに帰りの車に入っています</b>」と出ます。<span class="btn o">お迎えに移す</span> を押して保存し直してください（自動では変わりません）。</p>
+      <p class="pt">帰りを保存しないうちは、保護者の画面には「帰り 未定」と出ます。</p>
+      <p class="pt blue">保存して管理モードを終えると、当日ページの車出し欄に <span class="btn">LINE用の文を作る</span> が出ます。これで、乗り分けをLINEに貼れる文にできます。</p>
+    </div>
+    <div>
+      <div style="border:1px solid #ddd;border-radius:10px;padding:12px;background:#fff;font-size:13px">
+        <div style="margin-bottom:8px"><span class="btn">行き</span> <span class="btn o">帰り</span> <span class="btn">行きと同じ子を入れる</span></div>
+        <div style="margin-bottom:8px">▶ 帰り・お迎えなし <b>3</b> 名　▶ 帰り・お迎えあり <b>9</b> 名</div>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1;border:2px solid #4f9fb3;border-radius:8px;padding:6px"><b>お迎え（現地解散）</b><div style="border:1px dashed #bbb;border-radius:6px;height:22px;margin:6px 0"></div><div style="background:#f3f3f3;border-radius:6px;padding:3px 6px">はると</div></div>
+          <div style="flex:1;border:2px dashed #aaa;border-radius:8px;padding:6px"><b>休み</b><div style="border:1px dashed #bbb;border-radius:6px;height:22px;margin:6px 0"></div><div style="background:#f3f3f3;border-radius:6px;padding:3px 6px">そうた</div></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#666;margin-top:4px">点線の空いた枠をタップすると、選んだ子をそこへ入れられます。</p>
+    </div>
   </div>
 </section>
 
@@ -309,6 +339,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:6px 0 16px}
         <li><span class="btn">お店への注文内容をコピー</span>：お店に伝える個数の文</li>
         <li><span class="btn">LINE用の案内文</span>：メニュー・〆切・注文方法の案内文</li>
       </ul>
+      <p class="pt">〆切を過ぎると、保護者は注文・変更ができなくなります。管理モードからは〆切後も直せます。<br>集金済みのあとで個数・金額が変わると、集金済みの印は外れます（もう一度確かめてください）。</p>
+      <p class="pt"><b>未集金一覧（家庭別）</b>：お知らせ・申込みの下にあります。お弁当とお知らせの未集金を家庭ごとにまとめて表示し、家庭名を押すと内訳が出ます。<span class="btn">一覧をコピー</span> でLINE用の文になります。集金済みの印は、各お弁当・お知らせの「集計・集金」で付けてください。</p>
       <p class="pt blue">その日のお弁当担当の家庭には、管理モードに入らなくてもこの欄が表示されます。</p>
     </div>
     <div><img class="shot" src="admimg/a11_bento.png" alt=""></div>
@@ -343,6 +375,6 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:6px 0 16px}
   <p class="pt pink">部員の名前・背番号・家庭の変更、新しい部員の追加はサイト管理者（シンカイ）に連絡してください（管理モードからは変更できません）。</p>
 </section>
 
-<footer>大野南ミニバス 役員管理モードの使い方　Ver.1.3（2026年12月9日）　※画面の名前はすべてサンプルです</footer>
+<footer>大野南ミニバス 役員管理モードの使い方　Ver.1.4（2026年12月10日）　※画面の名前はすべてサンプルです</footer>
 </div></body>
 </html>
