@@ -39,22 +39,18 @@
   const f = document.getElementById('app');
   const sp = document.getElementById('splash');
   document.getElementById('direct').href = APP_URL;
-  // 枠の読み込みだけでは中身がまだ白いので、アプリ本体が動き出した合図（下の teamStore 'get'）で読み込み画面を消す
-  const hideSplash = () => sp.classList.add('hide');
-  setTimeout(hideSplash, 15000);
+  f.addEventListener('load', () => sp.classList.add('hide'));
   // アプリ（Googleのサーバー上の枠）が「わが家」とPIN確認済みの印をここに保存する。新バージョンを公開しても消えないように
   window.addEventListener('message', ev => {
     if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin) || !ev.data) return;
-    const d = ev.data, ok = k => typeof k === 'string' && /^team\.(fam|famok\.|pack\.|seen$)/.test(k);
-    if (d.teamStore) hideSplash();
+    const d = ev.data, ok = k => typeof k === 'string' && /^team\.(fam|famok\.|pack\.)/.test(k);
     try {
       if (d.teamStore === 'get'){ const items = {}; Object.keys(localStorage).filter(ok).forEach(k => items[k] = localStorage.getItem(k)); ev.source.postMessage({teamStore: 'data', items}, ev.origin); }
+      if (d.teamStore === 'reload'){ sp.classList.remove('hide'); document.getElementById('err').style.display = 'none'; f.src = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); setTimeout(() => { if (!sp.classList.contains('hide')) document.getElementById('err').style.display = 'block'; }, 8000); return; }
       if (d.teamStore === 'set' && ok(d.key)){ if (d.value === '' || d.value == null) localStorage.removeItem(d.key); else localStorage.setItem(d.key, String(d.value)); }
     } catch(e){}
   });
-  // 「わが家」を # でも渡す（# の後ろはサーバーに送られない）。メッセージが届かない端末向けの予備
-  let fam0 = ''; try { fam0 = localStorage.getItem('team.fam') || ''; } catch(e){}
-  f.src = APP_URL + (fam0 ? '#f=' + encodeURIComponent(fam0) : '');
+  f.src = APP_URL;
   setTimeout(() => { if (!sp.classList.contains('hide')) document.getElementById('err').style.display = 'block'; }, 8000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
