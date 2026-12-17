@@ -46,11 +46,13 @@
     const d = ev.data, ok = k => typeof k === 'string' && /^team\.(fam|famok\.|pack\.)/.test(k);
     try {
       if (d.teamStore === 'get'){ const items = {}; Object.keys(localStorage).filter(ok).forEach(k => items[k] = localStorage.getItem(k)); ev.source.postMessage({teamStore: 'data', items}, ev.origin); }
-      if (d.teamStore === 'reload'){ sp.classList.remove('hide'); document.getElementById('err').style.display = 'none'; f.src = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(); setTimeout(() => { if (!sp.classList.contains('hide')) document.getElementById('err').style.display = 'block'; }, 8000); return; }
+      if (d.teamStore === 'reload'){ sp.classList.remove('hide'); document.getElementById('err').style.display = 'none'; f.src = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now() + famHash(); setTimeout(() => { if (!sp.classList.contains('hide')) document.getElementById('err').style.display = 'block'; }, 8000); return; }
       if (d.teamStore === 'set' && ok(d.key)){ if (d.value === '' || d.value == null) localStorage.removeItem(d.key); else localStorage.setItem(d.key, String(d.value)); }
     } catch(e){}
   });
-  f.src = APP_URL;
+  // 選んだ「わが家」をアプリのURLにも付けて渡す（新バージョンでアプリ側の保存が消えても、ここから戻せるように）
+  const famHash = () => { try { const v = localStorage.getItem('team.fam'); return v ? '#f=' + encodeURIComponent(v) : ''; } catch(e){ return ''; } };
+  f.src = APP_URL + famHash();
   setTimeout(() => { if (!sp.classList.contains('hide')) document.getElementById('err').style.display = 'block'; }, 8000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
